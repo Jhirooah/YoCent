@@ -1,165 +1,172 @@
-# Centsei: Personal Budget and Expense Tracker
+YoCent – Personal Finance Management System
+YoCent is a personal finance management web application for recording income and expenses, organizing transactions, setting monthly budgets, tracking savings goals, planning meals, and reviewing financial activity.
 
-A full-stack web application for recording income, tracking expenses, planning budgets, setting savings goals, and reviewing personal finances. Users register, log in, and see only their own records.
+The application is built with a React + Vite frontend, a PHP backend, and a MySQL database. It is configured for local development.
+Features
+- User accounts – Register, log in, switch accounts, and log out.
+- Dashboard – View a summary of financial activity and charts.
+- Income management – Add, view, search, filter, edit, and delete income records.
+- Expense management – Add, view, search, filter, edit, and delete expense records.
+- Categories – Manage income and expense categories.
+- Budgets – Set monthly spending limits by expense category and monitor budget usage.
+- Savings goals – Create savings targets and record contributions.
+- Meal planning – Manage meals and meal categories, and schedule meals in a weekly planner.
+- Reports – Filter financial records by period, transaction type, and category; export report data to CSV.
+- Settings – Update profile information, user persona, and password.
+Technology Stack
+Component	Technology
+Frontend	React, JavaScript, Vite
+Styling	Tailwind CSS
+Charts	Chart.js, react-chartjs-2
+Routing	React Router
+Backend	PHP
+Database	MySQL
+Local development	XAMPP (Apache and MySQL)
 
-## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | HTML, CSS, Tailwind CSS, React, JavaScript (Vite) |
-| Backend | Node.js, Express.js |
-| Database | MySQL |
-
-Supporting npm packages: `mysql2`, `bcrypt`, `jsonwebtoken`, `cors`, `dotenv`, `react-router-dom`, `chart.js`, `react-chartjs-2`.
-
-## Features
-
-- Registration and login (passwords hashed with bcrypt, JWT sessions)
-- Dashboard with summary cards, income vs. expenses chart, expenses by category, budget and savings progress
-- Income and Expenses: full CRUD with search, category, and date filters
-- Categories: full CRUD (a category in use cannot be deleted)
-- Budgets: monthly limit per category, 80% warning and 100% exceeded status, no duplicates
-- Savings Goals: goals with contribution history, progress capped at 100%, auto-completed status
-- Reports: date, type, and category filters, monthly cash-flow chart, CSV export
-- Settings: change name and password
-- Responsive layout with a mobile menu
-
-## Project structure
-
-```
+Project Structure
 budget-tracker/
-|-- backend/
-|   |-- config/db.js
-|   |-- middleware/auth.js
-|   |-- routes/        (auth, categories, income, expenses, budgets,
-|   |                   savings, dashboard, reports, profile)
-|   |-- server.js
-|   `-- .env           (create this yourself, not included)
-|-- frontend/
-|   `-- src/ (pages, components, services)
-|-- database/
-|   `-- budget_tracker.sql
-`-- README.md
-```
+├── backend-php/
+│   ├── api/
+│   │   ├── auth.php
+│   │   ├── budgets.php
+│   │   ├── categories.php
+│   │   ├── dashboard.php
+│   │   ├── expenses.php
+│   │   ├── income.php
+│   │   ├── meals.php
+│   │   ├── meal_categories.php
+│   │   ├── meal_plans.php
+│   │   ├── profile.php
+│   │   ├── reports.php
+│   │   └── savings.php
+│   ├── config/
+│   │   └── db.php
+│   └── bootstrap.php
+├── database/
+│   ├── budget_tracker.sql
+│   └── backup_before_clean.sql
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+└── README.md
+Requirements
+Install the following before running the project:
+- XAMPP with Apache and MySQL
+- Node.js and npm
+- A modern web browser
+- Git (if you plan to clone or contribute through GitHub)
+Installation and Setup
+1. Clone the repository
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+cd budget-tracker
+Replace the repository URL with your actual GitHub repository URL.
 
-## Requirements
-
-- Node.js (LTS)
-- MySQL Server 8.x (MySQL Workbench is optional)
-- A modern browser
-
-## Setup
-
-### 1. Import the database
-
-Create the database and import the file (adjust the path to `mysql.exe` if yours differs). Run these from the `budget-tracker` folder:
-
-```bash
-"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -e "CREATE DATABASE IF NOT EXISTS budget_tracker;"
-"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p budget_tracker < database\budget_tracker.sql
-```
-
-Or in MySQL Workbench: **Server > Data Import > Import from Self-Contained File**, choose `budget_tracker.sql`, set the default target schema to `budget_tracker`, then **Start Import**.
-
-Check it worked:
-
-```sql
-USE budget_tracker;
-SHOW TABLES;
-```
-
-You should see 7 tables: `budgets`, `categories`, `expenses`, `income`, `savings_contributions`, `savings_goals`, `users`.
-
-### 2. Configure the backend
-
-Create `backend/.env` with:
-
-```
-PORT=5000
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=budget_tracker
-JWT_SECRET=change_this_to_a_long_random_string
-```
-
-Notes:
-- `DB_HOST` must be only `localhost` (no port).
-- No quotes or spaces around values.
-- Restart the backend after changing `.env`.
-
-### 3. Install and run the backend
-
-```bash
-cd backend
-npm install
-node server.js
-```
-
-Expected output: `Server running on port 5000`. Keep this terminal open.
-
-### 4. Install and run the frontend
-
-Open a second terminal:
-
-```bash
+Alternatively, download the repository as a ZIP file and extract it.
+2. Place the project in the XAMPP web directory
+Move the project folder into:
+C:\xampp\htdocs\budget-tracker
+The PHP backend should then be accessible under:
+http://localhost/budget-tracker/backend-php/
+3. Start Apache and MySQL
+1. Open the XAMPP Control Panel.
+2. Start Apache.
+3. Start MySQL.
+4. Confirm that both services are running.
+4. Create and import the database
+1. Open phpMyAdmin: http://localhost/phpmyadmin.
+2. Create a database named:
+budget_tracker_db
+3. Select the new database.
+4. Open the Import tab.
+5. Choose database/budget_tracker.sql.
+6. Click Import (or Go) and wait for the import to finish.
+The project SQL file is intended to initialize the application's database tables.
+5. Configure the PHP database connection
+Open:
+backend-php/config/db.php
+The supplied configuration uses the typical XAMPP defaults:
+$pdo = new PDO(
+    "mysql:host=localhost;dbname=budget_tracker_db;charset=utf8mb4",
+    "root",
+    "",
+    [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]
+);
+If your MySQL username, password, host, or database name is different, update the connection settings to match your local environment. Do not commit real production credentials to GitHub.
+6. Install frontend dependencies
+Open a terminal in the frontend directory:
 cd frontend
 npm install
+7. Run the frontend
+While in the frontend directory, run:
 npm run dev
-```
+Vite will display a local development URL, normally:
+http://localhost:5173
+Open that address in your browser. Keep the Vite terminal, Apache, and MySQL running while using the application.
+Available Frontend Commands
+Run these commands from the frontend directory.
+Command	Description
+npm install	Install project dependencies.
+npm run dev	Start the Vite development server.
+npm run build	Build the frontend for production.
+npm run preview	Preview the production build locally.
+npm run lint	Run ESLint checks.
 
-Open `http://localhost:5173` in your browser. The backend only allows this address (CORS), so use port 5173.
 
-## Using the app
+Backend and API Notes
+The PHP API endpoints are located in backend-php/api/. The frontend communicates with the backend through the API service in frontend/src/services/.
 
-1. Click **Register**, create an account (password at least 8 characters). Default income and expense categories are created automatically.
-2. Log in and use the sidebar to open each module.
+The PHP bootstrap starts a session, configures JSON responses and CORS, connects to the database, and checks authentication for protected operations.
 
-If you imported a database that already contains accounts, the demo account is:
+The supplied backend CORS configuration allows these frontend origins by default:
+- http://localhost:5173
+- http://127.0.0.1:5173
+If you use a different frontend host or port, update the allowed-origin list in backend-php/bootstrap.php to match your development setup.
+First Use
+1. Open the frontend URL in your browser.
+2. Choose the registration option and create an account.
+3. Sign in using the account you created.
+4. Add income and expense categories as needed.
+5. Record income and expenses.
+6. Create budgets and savings goals.
+7. Use the dashboard and reports to review your activity.
+8. Explore Meal Planning to maintain meals and schedule them.
+User Manual
+A separate YoCent User Manual can be included in the repository to provide step-by-step instructions for end users. Add the generated YoCent_User_Manual.docx file to the repository (for example, in a docs/ folder) if you want to distribute it with the project.
+Troubleshooting
+Issue	Things to check
+Frontend cannot connect to the backend	Confirm Apache is running and the project is in C:\xampp\htdocs\budget-tracker.
+Database connection error	Confirm MySQL is running, the database was imported, and backend-php/config/db.php has the correct credentials.
+CORS or request errors	Use one of the configured Vite origins, or update the allowed origins in backend-php/bootstrap.php.
+Frontend dependencies are missing	Run npm install inside frontend.
+Frontend does not start	Confirm Node.js and npm are installed, then run npm run dev from frontend.
+Login or protected pages report an authentication issue	Sign in again and confirm the PHP session and backend requests are working.
+Dashboard or report data is empty	Check that you are signed into the expected account and that records exist for the selected period and filters.
 
-```
-Email:    test@test.com
-Password: test1234
-```
 
-(Change or delete this account before real use.)
-
-## API overview
-
-All routes except `/api/auth/*` require the header `Authorization: Bearer <token>`.
-
-| Route | Purpose |
-|---|---|
-| `POST /api/auth/register`, `POST /api/auth/login` | Create account, sign in |
-| `/api/categories` | Category CRUD |
-| `/api/income`, `/api/expenses` | Transaction CRUD with filters |
-| `/api/budgets` | Budget CRUD with spent amount |
-| `/api/savings` | Goal CRUD, plus `/:id/contributions` |
-| `GET /api/dashboard?month=&year=` | Dashboard summary |
-| `GET /api/reports` | Filtered report data |
-| `/api/profile` | View and update profile, change password |
-
-## Security notes
-
-- Passwords are stored as bcrypt hashes, never in plain text.
-- All database queries use parameterized statements.
-- Every query is restricted to the logged-in user (`WHERE user_id = ?`), so one user cannot read another user's records.
-- Do not commit `backend/.env` or `node_modules`.
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| "Failed to fetch" on login | Backend is not running. Run `node server.js` in `backend` |
-| "Request failed" on a page | A route file is missing in `backend/routes`, its line is missing in `server.js`, or the backend was not restarted |
-| `Access denied for user 'root'` | Wrong `DB_PASSWORD` in `.env` |
-| `ENOTFOUND localhost:3306` | `DB_HOST` should be `localhost` only |
-| `Cannot find module` | Run `npm install` in the folder, and check the file name and location |
-| Page is unstyled | Check `frontend/src/index.css` contains `@import "tailwindcss";` and restart `npm run dev` |
-| `mysql` not recognized | Use the full path to `mysql.exe` or add MySQL's `bin` folder to PATH |
-
-## Limitations
-
-- Amounts are in Philippine pesos only; no multi-currency support.
-- No bank integration: all transactions are entered manually.
-- Not configured for production deployment (see environment variables and CORS settings before hosting online).
+Important Notes
+- The application uses Philippine peso (₱) amounts in its interface.
+- Income and expenses are entered manually; bank synchronization is not included.
+- The included PHP database configuration is intended for a local XAMPP setup. Review credentials, CORS, HTTPS, and server configuration before deploying publicly.
+- Back up your database regularly.
+- Never commit passwords, private keys, production credentials, or other secrets to a public repository.
+- Do not upload node_modules/ or generated build output (dist/) to GitHub. These can be recreated using the commands above.
+Contributing
+1. Fork the repository.
+2. Create a branch for your changes.
+3. Make and test your changes locally.
+4. Commit your work with a clear commit message.
+5. Push the branch and open a pull request.
+License
+No license is specified in the supplied project files. Add a LICENSE file if you intend to grant others permission to use, modify, and distribute this project.
